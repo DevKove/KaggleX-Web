@@ -56,9 +56,18 @@ export default function AgentsPanel({ project, datasets, onInsertCode }: Props) 
       setConnections(saved); setVaultUnlocked(true); setVaultExists(true); setVaultError(""); setVaultNotice(vaultExists ? "Cofre desbloqueado." : "Cofre seguro criado.");
     } catch (cause) { setVaultError(cause instanceof Error ? cause.message : "Não foi possível abrir o cofre."); }
   }
-  async function persistConnections(next: SavedAIConnection[]) {
-    try { await saveAIVault(vaultPassword, next); setConnections(next); setVaultError(""); setVaultNotice("Conexões salvas com criptografia."); }
-    catch { setVaultError("Falha ao salvar o cofre neste navegador."); }
+  async function persistConnections(next: SavedAIConnection[]): Promise<boolean> {
+    try {
+      await saveAIVault(vaultPassword, next);
+      setConnections(next);
+      setVaultError("");
+      setVaultNotice("Conexão salva com sucesso e criptografada neste navegador.");
+      return true;
+    } catch (cause) {
+      setVaultError(cause instanceof Error ? `Falha ao salvar: ${cause.message}` : "Falha ao salvar o cofre neste navegador.");
+      setVaultNotice("");
+      return false;
+    }
   }
   function loadConnection(connection: SavedAIConnection) {
     setSelectedConnectionId(connection.id); setProvider(connection.provider); setModel(connection.model); setApiKey(connection.apiKey); setCustomEndpoint(connection.customEndpoint); setConnectionName(connection.name); setError("");
@@ -69,8 +78,8 @@ export default function AgentsPanel({ project, datasets, onInsertCode }: Props) 
     if (provider === "custom" && !customEndpoint.trim().toLowerCase().startsWith("https://")) { setVaultError("O endpoint personalizado deve usar HTTPS."); return; }
     const id = selectedConnectionId || crypto.randomUUID();
     const next: SavedAIConnection = { id, name: connectionName.trim(), provider, model: model.trim(), apiKey: apiKey.trim(), customEndpoint: customEndpoint.trim(), updatedAt: Date.now() };
-    await persistConnections(selectedConnectionId ? connections.map(item => item.id === id ? next : item) : [...connections, next]);
-    setSelectedConnectionId(id);
+    const saved = await persistConnections(selectedConnectionId ? connections.map(item => item.id === id ? next : item) : [...connections, next]);
+    if (saved) setSelectedConnectionId(id);
   }
   async function removeConnection(id: string) {
     const next = connections.filter(item => item.id !== id); await persistConnections(next);
@@ -125,12 +134,13 @@ export default function AgentsPanel({ project, datasets, onInsertCode }: Props) 
         {vaultError && <p className="vault-error">{vaultError}</p>}{vaultNotice && <p className="vault-notice">{vaultNotice}</p>}
       </div>
       <div className="agent-grid">
+        <label className="field"><span>Nome da conexão</span><input value={connectionName} onChange={event => setConnectionName(event.target.value)} placeholder="Ex.: OpenAI pessoal, Gemini trabalho"/></label>
         <label className="field"><span>Provedor</span><select value={provider} onChange={event => changeProvider(event.target.value as AIProvider)}>{providerOptions.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>
         <label className="field"><span>Modelo (ID da API)</span><input value={model} onChange={event => setModel(event.target.value)} placeholder="Informe o identificador do modelo"/></label>
         <label className="field agent-key"><span>Chave de API</span><div className="key-input"><KeyRound size={15}/><input type={showKey ? "text" : "password"} autoComplete="off" value={apiKey} onChange={event => setApiKey(event.target.value)} placeholder="Cole sua chave de API"/><button type="button" className="ghost" onClick={() => setShowKey(value => !value)}>{showKey ? "Ocultar" : "Exibir"}</button></div></label>
         {provider === "custom" && <label className="field"><span>Endpoint HTTPS compatível com Chat Completions</span><input value={customEndpoint} onChange={event => setCustomEndpoint(event.target.value)} placeholder="https://seu-provedor/v1/chat/completions"/></label>}
       </div>
-      <div className="vault-save-row"><button type="button" className="primary" onClick={() => void saveConnection()} disabled={!vaultUnlocked}><Save size={15}/>{selectedConnectionId ? "Atualizar conexão" : "Salvar conexão"}</button><span>{selectedConnection ? "Editando conexão salva" : "Salve para reutilizar esta chave em outras sessões."}</span></div>
+      <div className="vault-save-row"><button type="button" className="primary" onClick={() => void saveConnection()} disabled={!vaultUnlocked}><Save size={15}/>{selectedConnectionId ? "Atualizar conexão" : "Salvar conexão"}</button><span>{!vaultUnlocked ? "Desbloqueie o cofre para habilitar o salvamento." : selectedConnection ? "Editando conexão salva." : "Informe um nome, provedor, modelo e chave para salvar."}</span></div>
       <div className="agent-provider-footer"><span>Chave criada no painel do provedor:</span>{selectedProvider.keyUrl ? <a href={selectedProvider.keyUrl} target="_blank" rel="noreferrer">Abrir painel ↗</a> : <span>Informe endpoint e chave do seu serviço.</span>}</div>
     </div>
 
