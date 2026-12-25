@@ -419,3 +419,29 @@ button:active { transform: translateY(1px) scale(.985); }
 .kaggle-howto { padding: 20px 22px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); }.kaggle-howto > div { display: flex; gap: 9px; align-items: center; color: var(--text); }.kaggle-howto ol { padding-left: 20px; font-size: 13px; line-height: 1.9; }.kaggle-howto code { color: var(--accent); }.kaggle-howto p { margin-bottom: 0; font-size: 12px; line-height: 1.6; }
 @media (max-width: 760px) { .kaggle-intro { grid-template-columns: 1fr; gap: 10px; }.kaggle-intro-art { min-height: 140px; }.kaggle-auth-grid { grid-template-columns: 1fr; }.kaggle-meta-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.kaggle-files { grid-template-columns: 1fr; }.kaggle-url-row { flex-direction: column; }.kaggle-url-row button { align-self: flex-start; }.kaggle-section-head { align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .content > *, .kaggle-mark, .art-dot { animation: none !important; } }
+
+/* Encrypted multi-provider API key vault */
+.ai-vault { display:grid; gap:13px; padding:16px; border:1px solid var(--border); border-radius:9px; background:var(--surface2); }
+.ai-vault-head,.ai-vault-head>div,.vault-actions,.vault-save-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ai-vault-head { justify-content:space-between; }
+.ai-vault-head>div { display:flex; align-items:center; gap:10px; }
+.ai-vault-head>div>svg { color:var(--accent); }
+.ai-vault-head>div>div { display:grid; gap:2px; }
+.ai-vault-head b { font-size:14px; }.ai-vault-head small,.vault-unlock small,.vault-save-row span { color:var(--muted); font-size:12px; }
+.vault-status { padding:4px 9px; border-radius:20px; background:var(--surface); color:var(--muted); font-size:11px; }
+.vault-status.unlocked { color:var(--green); background:color-mix(in srgb,var(--green) 10%,var(--surface)); }
+.vault-unlock { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; }
+.vault-unlock small { grid-column:1/-1; }
+.saved-connections { display:grid; gap:7px; }
+.saved-connection { display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border); border-radius:7px; background:var(--surface); }
+.saved-connection.active { border-color:var(--accent); background:var(--accent-soft); }
+.connection-select { display:flex; flex:1; min-width:0; align-items:center; justify-content:space-between; gap:10px; padding:3px; color:var(--text); background:transparent; border:0; text-align:left; cursor:pointer; }
+.connection-select span { display:grid; gap:3px; min-width:0; }.connection-select b { font-size:13px; }.connection-select small { color:var(--muted); font-size:11px; overflow-wrap:anywhere; }
+.connection-select svg { color:var(--accent); flex:none; }
+.icon-danger { display:grid; place-items:center; width:34px; height:34px; color:var(--danger); background:transparent; border:0; border-radius:6px; cursor:pointer; }
+.vault-empty { margin:0; color:var(--muted); font-size:13px; }
+.vault-actions { padding-top:8px; border-top:1px solid var(--border); }
+.danger-text { color:var(--danger); }
+.vault-error { margin:0; color:var(--danger); font-size:13px; }.vault-notice { margin:0; color:var(--green); font-size:13px; }
+.vault-save-row { align-items:center; flex-wrap:wrap; }.vault-save-row span { font-size:12px; }
+@media(max-width:680px){.vault-unlock{grid-template-columns:1fr}.vault-unlock small{grid-column:auto}.vault-actions{align-items:stretch}.vault-actions button{flex:1}}
