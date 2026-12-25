@@ -20,7 +20,7 @@ Aplicação web em português do Brasil para acompanhar competições Kaggle des
 2. Importar arquivos CSV/TXT; o conteúdo permanece no IndexedDB do navegador.
 3. Inspecionar nomes de colunas, tipos estimados, ausentes e cardinalidade.
 4. Acompanhar checklist com dez etapas de uma competição.
-5. Executar código Python no Worker ou gerar notebook inicial para completar no Kaggle.
+5. Executar código Python no Worker ou gerar notebook baseline para Kaggle com pré-processamento, holdout, Random Forest e arquivo submission.csv.
 6. Registrar manualmente experimentos e scores efetivamente obtidos.
 7. Comparar cabeçalho, ordem das colunas e quantidade de linhas de submission.csv com sample_submission.csv.
 8. Exportar/restaurar backup JSON do projeto.
@@ -70,3 +70,7 @@ Fontes:
 ## Critérios de integridade
 
 Nenhum score deve ser inventado. Pontuações registradas manualmente devem ser identificadas como informadas pelo usuário. Código não executado deve ser apresentado como código não executado. Dados de competição não são enviados ao servidor. A validação estrutural de CSV não equivale à validação da métrica oficial nem garante aceitação pelo Kaggle.
+
+## Análise da plataforma Kaggle
+
+A análise das áreas de competições, datasets, notebooks, modelos, comunidade, API/MCP e Benchmarks, com recomendações e limitações do produto, está em [KAGGLE-ANALYSIS.md](./KAGGLE-ANALYSIS.md).
