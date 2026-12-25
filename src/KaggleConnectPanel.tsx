@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, BookOpen, CheckCircle2, Database, ExternalLink, KeyRound, LoaderCircle, RefreshCw, ShieldCheck, Trophy } from "lucide-react";
 import { resolveKaggleUrl, type KaggleResource } from "./kaggle";
 
-type ApiResult = { ok: boolean; resource: KaggleResource; title?: string; description?: string; metric?: string; deadline?: string; reward?: string; category?: string; files?: Array<{ name: string; size?: number; creationDate?: string }>; message?: string };
+type ApiResult = { ok: boolean; resource: { kind: KaggleResource["kind"]; ref: string }; title?: string; description?: string; metric?: string; deadline?: string; reward?: string; category?: string; files?: Array<{ name: string; size?: number; creationDate?: string }>; message?: string };
 type Props = { initialUrl: string; onApply: (data: { url: string; name?: string; description?: string; metric?: string }) => void };
 
 const kindLabel = (kind: KaggleResource["kind"]) => ({ competition: "Competição", dataset: "Dataset", notebook: "Notebook", benchmark: "Benchmark" })[kind];
