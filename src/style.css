@@ -447,3 +447,6 @@ button:active { transform: translateY(1px) scale(.985); }
 @media(max-width:680px){.vault-unlock{grid-template-columns:1fr}.vault-unlock small{grid-column:auto}.vault-actions{align-items:stretch}.vault-actions button{flex:1}}
 
 .project-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:6px}.project-actions .primary,.project-actions .secondary{min-height:44px}
+
+.task-create{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.task-create input{min-width:210px;min-height:42px;padding:9px 12px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text)}.danger-text{color:var(--danger)}
+@media(max-width:600px){.task-create{width:100%}.task-create input{flex:1;min-width:0}.task-create button{width:100%}}
