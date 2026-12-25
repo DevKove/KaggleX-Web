@@ -10,7 +10,8 @@ Aplicação web em português do Brasil para acompanhar competições Kaggle des
 - **Tailwind CSS 4**: pipeline de estilos; CSS próprio define tokens, componentes e temas.
 - **Dexie + IndexedDB**: projetos, datasets, tarefas e experimentos persistidos no navegador.
 - **Pyodide 0.26.4 + Web Worker clássico**: execução Python isolada, carregada sob demanda pela CDN.
-- **Recharts**: visualização de scores de validação informados pelo usuário.\n- **Agentes de IA**: adaptadores REST para OpenAI Responses, Gemini generateContent, Anthropic Messages e API compatível com OpenAI (DeepSeek e endpoints personalizados).
+- **Recharts**: visualização de scores de validação informados pelo usuário.
+- **Agentes de IA**: adaptadores REST para OpenAI Responses, Gemini generateContent, Anthropic Messages e API compatível com OpenAI (DeepSeek e endpoints personalizados).
 - **PWA**: manifesto, ícone SVG, service worker e cache inicial.
 - **PHP/MySQL opcional**: schema de metadados, configuração de exemplo e endpoint de saúde. A autenticação/sincronização ainda não está implementada.
 
@@ -23,7 +24,8 @@ Aplicação web em português do Brasil para acompanhar competições Kaggle des
 5. Executar código Python no Worker ou gerar notebook baseline para Kaggle com pré-processamento, holdout, Random Forest e arquivo submission.csv.
 6. Registrar manualmente experimentos e scores efetivamente obtidos.
 7. Comparar cabeçalho, ordem das colunas e quantidade de linhas de submission.csv com sample_submission.csv.
-8. Usar agentes especialistas para gerar e revisar código; inserir blocos Python no editor ou baixar respostas.\n9. Exportar/restaurar backup JSON do projeto.
+8. Usar agentes especialistas para gerar e revisar código; inserir blocos Python no editor ou baixar respostas.
+9. Exportar/restaurar backup JSON do projeto.
 
 ## Estrutura principal
 
@@ -74,4 +76,7 @@ Nenhum score deve ser inventado. Pontuações registradas manualmente devem ser 
 ## Análise da plataforma Kaggle
 
 A análise das áreas de competições, datasets, notebooks, modelos, comunidade, API/MCP e Benchmarks, com recomendações e limitações do produto, está em [KAGGLE-ANALYSIS.md](./KAGGLE-ANALYSIS.md).
-\n## Agentes de IA\n\nOs detalhes de provedores, contexto compartilhado, privacidade, limitações e arquitetura segura recomendada estão em [AI-AGENTS.md](./AI-AGENTS.md). As chaves não são persistidas. A chamada direta pelo browser é apenas experimental; o deploy estático não fornece um proxy seguro.\n
+
+## Agentes de IA
+
+Os detalhes de provedores, contexto compartilhado, privacidade, limitações e arquitetura segura recomendada estão em [AI-AGENTS.md](./AI-AGENTS.md). As chaves não são persistidas. A chamada direta pelo browser é apenas experimental; o deploy estático não fornece um proxy seguro.
