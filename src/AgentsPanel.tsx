@@ -66,7 +66,7 @@ export default function AgentsPanel({ project, datasets, onInsertCode }: Props) 
   async function saveConnection() {
     if (!vaultUnlocked) { setVaultError("Desbloqueie o cofre antes de salvar."); return; }
     if (!apiKey.trim() || !model.trim() || !connectionName.trim()) { setVaultError("Informe nome, modelo e chave de API."); return; }
-    if (provider === "custom" && !/^https:\\/\\//i.test(customEndpoint.trim())) { setVaultError("O endpoint personalizado deve usar HTTPS."); return; }
+    if (provider === "custom" && !customEndpoint.trim().toLowerCase().startsWith("https://")) { setVaultError("O endpoint personalizado deve usar HTTPS."); return; }
     const id = selectedConnectionId || crypto.randomUUID();
     const next: SavedAIConnection = { id, name: connectionName.trim(), provider, model: model.trim(), apiKey: apiKey.trim(), customEndpoint: customEndpoint.trim(), updatedAt: Date.now() };
     await persistConnections(selectedConnectionId ? connections.map(item => item.id === id ? next : item) : [...connections, next]);
