@@ -117,7 +117,7 @@ export async function requestAgent(request: AgentRequest): Promise<string> {
       output_text?: string;
       output?: Array<{ content?: Array<{ type?: string; text?: string }> }>;
     };
-    const text = data.output_text || data.output?.flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text || "").join("\n");
+    const text = data.output_text || data.output?.flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text || "").join("\n") || "";
     if (!text.trim()) throw new Error("OpenAI retornou uma resposta vazia.");
     return text.trim();
   }
