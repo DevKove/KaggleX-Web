@@ -146,11 +146,11 @@ export async function requestAgent(request: AgentRequest): Promise<string> {
 }
 
 export function extractCode(response: string): string {
-  const blocks = [...response.matchAll(/```[a-zA-Z0-9_-]*\\s*\\n([\\s\\S]*?)```/g)];
-  return blocks.map(match => match[1].trim()).filter(Boolean).join("\\n\\n");
+  const blocks = [...response.matchAll(/```[a-zA-Z0-9_-]*\s*\n([\s\S]*?)```/g)];
+  return blocks.map(match => match[1].trim()).filter(Boolean).join("\n\n");
 }
 
 export function extractPythonCode(response: string): string {
-  const blocks = [...response.matchAll(/```(?:python|py)?\\s*\\n([\\s\\S]*?)```/gi)];
-  return blocks.map(match => match[1].trim()).filter(Boolean).join("\\n\\n");
+  const blocks = [...response.matchAll(/```(?:python|py)?\s*\n([\s\S]*?)```/gi)];
+  return blocks.map(match => match[1].trim()).filter(Boolean).join("\n\n");
 }
