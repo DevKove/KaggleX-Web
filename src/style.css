@@ -445,3 +445,5 @@ button:active { transform: translateY(1px) scale(.985); }
 .vault-error { margin:0; color:var(--danger); font-size:13px; }.vault-notice { margin:0; color:var(--green); font-size:13px; }
 .vault-save-row { align-items:center; flex-wrap:wrap; }.vault-save-row span { font-size:12px; }
 @media(max-width:680px){.vault-unlock{grid-template-columns:1fr}.vault-unlock small{grid-column:auto}.vault-actions{align-items:stretch}.vault-actions button{flex:1}}
+
+.project-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:6px}.project-actions .primary,.project-actions .secondary{min-height:44px}
