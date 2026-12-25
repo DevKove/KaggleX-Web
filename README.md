@@ -8,7 +8,10 @@ Aplicação local-first em português para acompanhar competições Kaggle, insp
 - Interface responsiva, navegação mobile, tema claro/escuro e acessibilidade básica.
 - Projetos independentes com URL, descrição, coluna alvo e métrica.
 - Persistência local com IndexedDB/Dexie; datasets não são enviados ao servidor.
-- Importação CSV/TXT com detecção de separador (vírgula, ponto e vírgula, TAB e pipe), suporte a BOM e inspeção de tipos, ausentes e cardinalidade.\n- Auditoria inicial de qualidade: linhas duplicadas, colunas vazias/constantes, cabeçalhos duplicados e linhas estruturalmente irregulares.\n- Geração de notebook Kaggle com baseline reproduzível (pré-processamento, imputação, one-hot encoding, Random Forest, holdout e geração de `submission.csv`).\n- Agentes de IA especialistas (arquitetura, dados, ML, revisão e tutoria), com suporte a OpenAI, Gemini, Claude, DeepSeek e endpoints compatíveis.
+- Importação CSV/TXT com detecção de separador (vírgula, ponto e vírgula, TAB e pipe), suporte a BOM e inspeção de tipos, ausentes e cardinalidade.
+- Auditoria inicial de qualidade: linhas duplicadas, colunas vazias/constantes, cabeçalhos duplicados e linhas estruturalmente irregulares.
+- Geração de notebook Kaggle com baseline reproduzível (pré-processamento, imputação, one-hot encoding, Random Forest, holdout e geração de `submission.csv`).
+- Agentes de IA especialistas (arquitetura, dados, ML, revisão e tutoria), com suporte a OpenAI, Gemini, Claude, DeepSeek e endpoints compatíveis.
 - Checklist com dez fases do processo de competição.
 - Execução Python com Pyodide 0.26.4 em Web Worker.
 - Registro manual de experimentos e visualização de scores informados.
@@ -25,7 +28,8 @@ Aplicação local-first em português para acompanhar competições Kaggle, insp
 - A validação de submissão verifica estrutura e cabeçalhos; não calcula a métrica oficial nem garante aceitação do Kaggle.
 - O app não treina automaticamente modelos tabulares nem faz tuning/ensemble. O Python pode ser executado no navegador; cargas grandes devem ir para notebooks Kaggle.
 - Experimentos são registrados pelo usuário; scores manuais não são apresentados como resultados executados pelo app.
-- Os agentes de IA usam chaves BYOK em memória e chamadas diretas ao provedor; isso é um modo experimental, não uma arquitetura segura para produção/uso compartilhado. Para produção, use proxy backend autenticado.\n- A API PHP está apenas preparada com endpoint de saúde e SQL de metadados. Login, sincronização, CSRF e autorização ainda não foram implementados. A aplicação funciona sem backend.
+- Os agentes de IA usam chaves BYOK em memória e chamadas diretas ao provedor; isso é um modo experimental, não uma arquitetura segura para produção/uso compartilhado. Para produção, use proxy backend autenticado.
+- A API PHP está apenas preparada com endpoint de saúde e SQL de metadados. Login, sincronização, CSRF e autorização ainda não foram implementados. A aplicação funciona sem backend.
 - Tutorial interativo, glossário, tradução adicional e suporte para visão/texto/séries temporais ainda não foram implementados.
 - Não há integração direta com API/MCP Kaggle no navegador: importação e submissão seguem fluxo manual. A autenticação oficial exige OAuth/PKCE ou token e deve ser intermediada por backend seguro; nunca armazene tokens Kaggle no frontend. Consulte `docs/KAGGLE-ANALYSIS.md` e `docs/AI-AGENTS.md`.
 
