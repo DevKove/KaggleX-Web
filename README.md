@@ -7,6 +7,7 @@ Aplicação local-first em português para acompanhar competições Kaggle, insp
 - SPA React + TypeScript estrito + Vite + Tailwind CSS.
 - Interface responsiva, navegação mobile, tema claro/escuro e acessibilidade básica.
 - Projetos independentes com URL, descrição, coluna alvo e métrica.
+- Integração Kaggle: identifica URLs de competições, datasets, notebooks e benchmarks; consulta autenticada de arquivos de competições/datasets via proxy PHP.
 - Persistência local com IndexedDB/Dexie; datasets não são enviados ao servidor.
 - Importação CSV/TXT com detecção de separador (vírgula, ponto e vírgula, TAB e pipe), suporte a BOM e inspeção de tipos, ausentes e cardinalidade.
 - Auditoria inicial de qualidade: linhas duplicadas, colunas vazias/constantes, cabeçalhos duplicados e linhas estruturalmente irregulares.
@@ -31,7 +32,8 @@ Aplicação local-first em português para acompanhar competições Kaggle, insp
 - Os agentes de IA usam chaves BYOK em memória e chamadas diretas ao provedor; isso é um modo experimental, não uma arquitetura segura para produção/uso compartilhado. Para produção, use proxy backend autenticado.
 - A API PHP está apenas preparada com endpoint de saúde e SQL de metadados. Login, sincronização, CSRF e autorização ainda não foram implementados. A aplicação funciona sem backend.
 - Tutorial interativo, glossário, tradução adicional e suporte para visão/texto/séries temporais ainda não foram implementados.
-- Não há integração direta com API/MCP Kaggle no navegador: importação e submissão seguem fluxo manual. A autenticação oficial exige OAuth/PKCE ou token e deve ser intermediada por backend seguro; nunca armazene tokens Kaggle no frontend. Consulte `docs/KAGGLE-ANALYSIS.md` e `docs/AI-AGENTS.md`.
+- A integração Kaggle identifica quatro tipos de URL e consulta metadados/listas de arquivos de competições e datasets via endpoint PHP autenticado com token KGAT. Notebooks e benchmarks são identificados, mas ainda não possuem consulta autenticada neste endpoint. O download/importação automática de arquivos e submissões ainda não estão habilitados.
+- O proxy PHP deve ser hospedado com HTTPS e configurado com KAGGLEPILOT_ALLOWED_ORIGINS; GitHub Pages não executa PHP. O token é enviado somente durante a consulta e não é persistido pelo frontend. Para uma aplicação pública/multiusuário, evoluir para OAuth 2.0 PKCE e armazenamento seguro no servidor. Consulte docs/KAGGLE-CONNECT.md.
 
 ## Ambiente local
 
@@ -56,7 +58,7 @@ O build executa verificação TypeScript, Vite e validação dos limites de tama
 2. Envie **todo o conteúdo de `dist/`** para `htdocs/` por FTP. Inclua o arquivo oculto `.htaccess`.
 3. Ative HTTPS no painel e teste abertura e recarga das rotas.
 4. O front-end local-first não exige banco ou PHP.
-5. Para a futura API, importe `database/schema.sql`, configure credenciais fora da raiz pública e publique apenas os endpoints necessários. Nunca publique `config.php`.
+5. Para usar a integração Kaggle, publique também server/api/kaggle.php em uma hospedagem PHP com cURL e HTTPS. Configure KAGGLEPILOT_ALLOWED_ORIGINS=https://devkove.github.io (ou a origem exata do frontend). Informe a URL HTTPS completa do endpoint na tela Conectar Kaggle. Veja docs/KAGGLE-CONNECT.md.
 
 Consulte [docs/DEPLOY-INFINITYFREE.md](docs/DEPLOY-INFINITYFREE.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e a [análise da plataforma Kaggle](docs/KAGGLE-ANALYSIS.md).
 
