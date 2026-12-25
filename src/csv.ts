@@ -71,7 +71,7 @@ export function validateCSV(output: string, sample: string) {
 }
 
 export function inspectImportedContent(content: string, filename: string): { headers: string[]; rows: number } {
-  if (/\\.json$/i.test(filename)) {
+  if (/\.json$/i.test(filename)) {
     let value: unknown;
     try { value = JSON.parse(content); }
     catch { throw new Error(`O arquivo ${filename} não contém JSON válido.`); }
