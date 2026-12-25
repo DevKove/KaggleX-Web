@@ -1,0 +1,1 @@
+node_modules/\ndist/\ncoverage/\nplaywright-report/\ntest-results/\n.env\n.env.*\n!.env.example\nserver/config.php\n*.log\n.DS_Store\n
