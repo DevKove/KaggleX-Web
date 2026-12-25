@@ -1,4 +1,47 @@
 export type AIProvider = "openai" | "gemini" | "claude" | "deepseek" | "custom";
+export interface SavedAIConnection {
+  id: string;
+  name: string;
+  provider: AIProvider;
+  model: string;
+  apiKey: string;
+  customEndpoint: string;
+  updatedAt: number;
+}
+interface EncryptedVault { version: 1; salt: string; iv: string; data: string; }
+const STORAGE_KEY = "kagglepilot.ai-vault.v1";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const toBase64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
+const fromBase64 = (value: string) => Uint8Array.from(atob(value), char => char.charCodeAt(0));
+async function deriveVaultKey(password: string, salt: Uint8Array): Promise<CryptoKey> {
+  const material = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, material, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+export function hasSavedAIVault(): boolean { return Boolean(localStorage.getItem(STORAGE_KEY)); }
+export async function unlockAIVault(password: string): Promise<SavedAIConnection[]> {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) throw new Error("Cofre ainda não criado. Defina uma senha para criá-lo.");
+  const vault = JSON.parse(raw) as EncryptedVault;
+  if (vault.version !== 1) throw new Error("Versão do cofre não suportada.");
+  try {
+    const key = await deriveVaultKey(password, fromBase64(vault.salt));
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(vault.iv) }, key, fromBase64(vault.data));
+    const parsed = JSON.parse(decoder.decode(plain)) as SavedAIConnection[];
+    if (!Array.isArray(parsed)) throw new Error("Formato inválido.");
+    return parsed;
+  } catch { throw new Error("Senha incorreta ou cofre corrompido."); }
+}
+export async function saveAIVault(password: string, connections: SavedAIConnection[]): Promise<void> {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveVaultKey(password, salt);
+  const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoder.encode(JSON.stringify(connections)));
+  const vault: EncryptedVault = { version: 1, salt: toBase64(salt), iv: toBase64(iv), data: toBase64(new Uint8Array(encrypted)) };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(vault));
+}
+export function deleteAIVault(): void { localStorage.removeItem(STORAGE_KEY); }
+
 export type AgentRole = "architect" | "data" | "ml" | "reviewer" | "tutor";
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
