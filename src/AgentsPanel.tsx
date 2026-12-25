@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Bot, Copy, Download, KeyRound, LoaderCircle, MessageSquare, Send, ShieldAlert, Sparkles, Trash2, WandSparkles } from "lucide-react";
 import type { Dataset, Project } from "./db";
-import { extractCode, requestAgent, type AgentRole, type AIProvider, type ChatMessage } from "./agents";
+import { extractCode, extractPythonCode, requestAgent, type AgentRole, type AIProvider, type ChatMessage } from "./agents";
 
 interface Props {
   project: Project;
@@ -37,7 +37,6 @@ export default function AgentsPanel({ project, datasets, onInsertCode }: Props) 
   const [error, setError] = useState("");
   const [showKey, setShowKey] = useState(false);
   const selectedProvider = providerOptions.find(item => item.id === provider)!;
-  const code = useMemo(() => extractCode([...messages].reverse().find(message => message.role === "assistant")?.content || ""), [messages]);
 
   function changeProvider(next: AIProvider) {
     setProvider(next);
@@ -73,16 +72,6 @@ export default function AgentsPanel({ project, datasets, onInsertCode }: Props) 
     }
   }
 
-  function downloadCode() {
-    if (!code) return;
-    const url = URL.createObjectURL(new Blob([code], { type: "text/plain;charset=utf-8" }));
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "kagglepilot-generated.py";
-    anchor.click();
-    URL.revokeObjectURL(url);
-  }
-
   return <section className="agents-workspace">
     <div className="privacy agent-warning"><ShieldAlert size={18}/><div><b>Chaves e privacidade</b><span>A chave fica apenas na memória desta tela e não é gravada no IndexedDB. Porém, chamadas diretas pelo navegador expõem a chave ao ambiente do navegador e ao provedor. Use uma chave restrita, com limite de gastos. Para produção/uso compartilhado, configure um backend proxy seguro. A API é cobrada separadamente da assinatura ChatGPT/Claude etc.</span></div></div>
     <div className="panel agent-config">
@@ -106,7 +95,7 @@ export default function AgentsPanel({ project, datasets, onInsertCode }: Props) 
       <div className="agent-chat-head"><div><div className="agent-section-title"><MessageSquare size={17}/><b>Assistente de desenvolvimento</b></div><small>{project.name} · {datasets.length} dataset(s) no contexto</small></div><button type="button" className="secondary" onClick={() => { setMessages([]); setError(""); }} disabled={busy}><Trash2 size={14}/> Limpar conversa</button></div>
       <div className="agent-messages" aria-live="polite">
         {!messages.length && <div className="agent-empty"><WandSparkles size={28}/><b>O que vamos construir hoje?</b><span>Peça para criar um pipeline, escrever código Python, estruturar um notebook, revisar um modelo ou investigar problemas de validação.</span><div className="agent-suggestions">{["Crie um baseline robusto para esta competição.","Analise o schema dos dados e proponha um plano de EDA.","Gere um pipeline com validação adequada e prevenção de leakage.","Revise meu código e sugira melhorias de performance."].map(item => <button type="button" key={item} className="secondary" onClick={() => setPrompt(item)}>{item}</button>)}</div></div>}
-        {messages.map((message, index) => <article key={index} className={"agent-message " + message.role}><b>{message.role === "user" ? "Você" : selectedProvider.label + " · " + roles.find(item => item.id === role)?.label}</b><pre>{message.content}</pre>{message.role === "assistant" && extractCode(message.content) && <div className="agent-code-actions"><button type="button" className="secondary" onClick={() => onInsertCode(extractCode(message.content))}><WandSparkles size={14}/> Inserir código no editor Python</button><button type="button" className="secondary" onClick={() => {const url=URL.createObjectURL(new Blob([extractCode(message.content)],{type:"text/plain"}));const a=document.createElement("a");a.href=url;a.download="kagglepilot-code.py";a.click();URL.revokeObjectURL(url);}}><Download size={14}/> Baixar código</button><button type="button" className="ghost" onClick={() => void navigator.clipboard?.writeText(extractCode(message.content))}><Copy size={14}/></button></div>}</article>)}
+        {messages.map((message, index) => <article key={index} className={"agent-message " + message.role}><b>{message.role === "user" ? "Você" : selectedProvider.label + " · " + roles.find(item => item.id === role)?.label}</b><pre>{message.content}</pre>{message.role === "assistant" && extractCode(message.content) && <div className="agent-code-actions">{extractPythonCode(message.content) && <button type="button" className="secondary" onClick={() => onInsertCode(extractPythonCode(message.content))}><WandSparkles size={14}/> Inserir Python no editor</button>}<button type="button" className="secondary" onClick={() => {const url=URL.createObjectURL(new Blob([message.content],{type:"text/markdown"}));const a=document.createElement("a");a.href=url;a.download="kagglepilot-resposta.md";a.click();URL.revokeObjectURL(url);}}><Download size={14}/> Baixar resposta</button><button type="button" className="ghost" onClick={() => void navigator.clipboard?.writeText(message.content)}><Copy size={14}/></button></div>}</article>)}
         {busy && <div className="agent-loading"><LoaderCircle size={16} className="spin"/> O agente está analisando o contexto e preparando a resposta…</div>}
       </div>
       {error && <div className="error agent-error">{error}</div>}
