@@ -295,3 +295,77 @@ td, th { padding: 13px; }
   .task-grid { grid-template-columns: 1fr; gap: 10px; }
   .taskline { min-height: 0; padding: 15px; }
 }
+
+
+/* Typography scale v2 — readable defaults across every workspace */
+body { font-size: 16px; line-height: 1.65; }
+header { font-size: 14px; }
+.brand b { font-size: 20px; }
+.brand small { font-size: 11px; }
+.label, .heading small, .hero small { font-size: 12px; }
+.nav { min-height: 48px; font-size: 15px; }
+.nav span { font-size: 12px; }
+.side-foot { font-size: 13px; }
+.content { padding: 40px; }
+.heading { margin-bottom: 32px; }
+.heading h1 { font-size: 36px; }
+.heading p, .muted { font-size: 16px; }
+.hero { padding: 32px; }
+.hero h2 { font-size: 32px; }
+.hero p, .hero a { font-size: 16px; }
+.primary, .secondary { min-height: 46px; padding: 10px 17px; font-size: 15px; }
+.ghost { font-size: 15px; }
+.panel { padding: 24px; }
+.panel-title b { font-size: 17px; }
+.panel-title button { font-size: 14px; }
+.stat small { font-size: 14px; }
+.stat b { font-size: 30px; }
+.task-grid { gap: 14px; }
+.taskline { min-height: 128px; padding: 19px; gap: 14px; }
+.taskline b { font-size: 16px; line-height: 1.5; }
+.taskline small { font-size: 14px; line-height: 1.6; }
+.taskline > span { font-size: 12px; }
+.check, .checked { width: 28px; height: 28px; }
+.field { font-size: 15px; }
+.field input, .field textarea { padding: 13px 14px; font-size: 16px; }
+.privacy, .notice { font-size: 15px; line-height: 1.6; }
+.dataset b { font-size: 16px; }
+.dataset p { font-size: 14px; }
+.dataset details, .panel details { font-size: 15px; }
+table { font-size: 15px; }
+th { font-size: 14px; }
+td, th { padding: 15px; }
+.help-link small, .help-count { font-size: 15px; }
+.help-link strong { font-size: 14px; }
+.agent-warning span, .agent-provider-footer, .agent-footnote { font-size: 14px; }
+.agent-section-title b { font-size: 17px; }
+.agent-role { padding: 15px; }
+.agent-role b, .agent-sample b { font-size: 15px; }
+.agent-role small, .agent-sample small { font-size: 13px; }
+.agent-message { padding: 16px; }
+.agent-message > b { font-size: 13px; }
+.agent-message pre, .code, .panel pre { font-size: 14px; }
+.agent-compose textarea { font-size: 16px; }
+.agent-empty > b { font-size: 17px; }
+.agent-empty > span { font-size: 14px; }
+.agent-loading { font-size: 14px; }
+@media (max-width: 680px) {
+  body { font-size: 16px; }
+  header { font-size: 13px; }
+  .content { padding: 24px 16px; }
+  .heading h1 { font-size: 30px; }
+  .heading p, .muted { font-size: 15px; }
+  .hero { padding: 23px 20px; }
+  .hero h2 { font-size: 27px; }
+  .hero p, .hero a { font-size: 15px; }
+  .panel { padding: 18px; }
+  .taskline { min-height: 0; padding: 17px; }
+  .taskline b { font-size: 16px; }
+  .taskline small { font-size: 14px; }
+  .field { font-size: 15px; }
+  .agent-role-grid { gap: 10px; }
+  .agent-role { padding: 13px; }
+  .agent-role b { font-size: 14px; }
+  .agent-role small, .agent-sample small { font-size: 12px; }
+  table { min-width: 620px; }
+}
