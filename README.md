@@ -44,7 +44,7 @@ npm run dev
 npm run build
 ```
 
-O build executa verificação TypeScript, Vite e validação dos limites de tamanho dos arquivos em `dist/`. Testes automatizados ainda precisam ser ampliados antes de uma release de produção.
+O build executa verificação TypeScript, Vite e validação dos limites de tamanho dos arquivos em `dist/`. Os testes unitários cobrem parsing CSV, inspeção e validação estrutural. O workflow do GitHub Actions executa build e testes em pushes e pull requests.
 
 ## Publicação InfinityFree
 
