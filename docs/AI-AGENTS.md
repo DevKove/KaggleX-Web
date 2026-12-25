@@ -35,13 +35,17 @@ O conteúdo dos arquivos CSV **não é enviado por padrão**. O usuário precisa
 
 ## Chaves, privacidade e produção
 
-A implementação atual é um modo **BYOK experimental (Bring Your Own Key)**:
-- A chave é informada pelo usuário e mantida somente no estado em memória do componente React.
-- A chave não é escrita no IndexedDB, backup, localStorage, sessionStorage ou repositório.
-- Ao sair da tela ou recarregar a aplicação, o estado do componente é descartado.
-- A chave é transmitida diretamente ao endpoint do provedor. O usuário deve assumir que ela pode ser inspecionada no ambiente do navegador e nas ferramentas de rede.
+A tela inclui um **cofre local de conexões de IA**:
+- Permite cadastrar várias conexões, inclusive múltiplas contas do mesmo provedor, com nome, provedor, modelo, endpoint e chave.
+- As credenciais são criptografadas no navegador com AES-256-GCM; a chave de criptografia é derivada da senha mestra por PBKDF2/SHA-256 (310.000 iterações).
+- O cofre criptografado é persistido no armazenamento local do navegador. A senha mestra não é armazenada nem enviada.
+- O usuário precisa desbloquear o cofre para acessar as conexões; há bloqueio automático após 15 minutos de inatividade e opção de bloqueio manual.
+- A senha mestra não pode ser recuperada. Se for perdida, as conexões salvas não poderão ser descriptografadas.
+- As credenciais descriptografadas permanecem temporariamente na memória da aplicação enquanto o cofre está desbloqueado.
+- A criptografia local protege os dados armazenados, mas não protege contra malware, extensões maliciosas, XSS ou alguém com controle da sessão do navegador.
+- A chave é transmitida diretamente ao endpoint do provedor. Chamadas diretas ainda expõem a chave ao ambiente do navegador e às ferramentas de rede.
 - O tráfego e o uso da API são cobrados diretamente pelo provedor. Uma assinatura ChatGPT, Claude ou Gemini não equivale necessariamente a créditos de API.
-- A chamada direta pode ser bloqueada por CORS, políticas da organização ou limitações do provedor. Claude exige cabeçalho específico para chamadas de navegador; a própria Anthropic recomenda chamadas pelo backend. O uso de chave Gemini diretamente no browser é indicado apenas para prototipagem.
+- A chamada direta pode ser bloqueada por CORS, políticas da organização ou limitações do provedor. Para produção, prefira chamadas por backend.
 
 **Não use a configuração direta com chaves de produção, contas compartilhadas ou dados sensíveis.** Para operação pública/produção, implemente um proxy backend autenticado com:
 1. Autenticação e autorização por usuário.
