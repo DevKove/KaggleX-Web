@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bot, Copy, Download, KeyRound, LoaderCircle, LockKeyhole, MessageSquare, Send, ShieldAlert, Sparkles, Trash2, WandSparkles, Plus, Save, Check, X } from "lucide-react";
+import { Bot, Copy, Download, KeyRound, LoaderCircle, LockKeyhole, MessageSquare, Send, ShieldAlert, Sparkles, Trash2, WandSparkles, Plus, Save, Check } from "lucide-react";
 import type { Dataset, Project } from "./db";
 import { extractCode, extractPythonCode, requestAgent, hasSavedAIVault, unlockAIVault, saveAIVault, deleteAIVault, type SavedAIConnection, type AgentRole, type AIProvider, type ChatMessage } from "./agents";
 
