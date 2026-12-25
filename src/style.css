@@ -369,3 +369,53 @@ td, th { padding: 15px; }
   .agent-role small, .agent-sample small { font-size: 12px; }
   table { min-width: 620px; }
 }
+
+/* Guided workspace, Kaggle connection and motion */
+:root { --motion-fast: 160ms; --motion-base: 240ms; }
+button, a, .panel, .taskline, .nav, .stat, .hero, .kaggle-connect-card { transition: background-color var(--motion-base) ease, border-color var(--motion-base) ease, color var(--motion-base) ease, transform var(--motion-fast) ease, box-shadow var(--motion-base) ease; }
+button:active { transform: translateY(1px) scale(.985); }
+.panel:hover { border-color: color-mix(in srgb, var(--accent) 25%, var(--border)); }
+.taskline:hover, .stat:hover { transform: translateY(-2px); }
+.content > * { animation: workspace-enter 260ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes workspace-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.kaggle-workspace { display: grid; gap: 18px; }
+.kaggle-intro { display: grid; grid-template-columns: minmax(190px,.72fr) 1.28fr; gap: 28px; align-items: center; padding: 26px; border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(115deg,var(--accent-soft),var(--surface) 68%); overflow: hidden; }
+.kaggle-intro h2 { max-width: 620px; margin: 7px 0; color: var(--text); font: 800 clamp(24px,3vw,34px)/1.18 var(--heading-font); letter-spacing: -.04em; }
+.kaggle-intro p { max-width: 650px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .13em; }
+.kaggle-intro-art { min-height: 180px; position: relative; display: grid; place-items: center; }
+.kaggle-mark { z-index: 1; display: grid; place-items: center; width: 92px; height: 92px; color: white; background: linear-gradient(145deg,#2563EB,#1D4ED8); border-radius: 26px; box-shadow: 0 18px 40px #2563eb40; transform: rotate(-8deg); animation: float-mark 4s ease-in-out infinite; }
+@keyframes float-mark { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-9px) rotate(-4deg); } }
+.orbit { position: absolute; width: 170px; height: 105px; border: 1px solid color-mix(in srgb,var(--accent) 35%,transparent); border-radius: 50%; transform: rotate(-28deg); }
+.orbit-two { width: 205px; height: 135px; transform: rotate(36deg); opacity: .55; }
+.art-dot { position: absolute; width: 10px; height: 10px; background: var(--accent); border: 3px solid var(--surface); border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite; }
+.dot-a { top: 25px; left: 25%; }.dot-b { right: 18%; top: 45%; animation-delay: .5s; }.dot-c { bottom: 18px; left: 42%; animation-delay: 1s; }
+@keyframes pulse-dot { 50% { transform: scale(1.5); opacity: .55; } }
+.kaggle-benefits { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 16px; }
+.kaggle-benefits span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }.kaggle-benefits svg { width: 15px; color: var(--green); }
+.kaggle-connect-card { display: grid; gap: 17px; }
+.kaggle-section-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.kaggle-section-head > div { display: flex; align-items: center; gap: 12px; }
+.kaggle-section-head > div > div { display: grid; gap: 4px; }
+.kaggle-section-head b { font-size: 16px; }.kaggle-section-head small { color: var(--muted); font-size: 13px; }
+.kaggle-section-head > a, .resource-detected a, .kaggle-howto a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 650; }
+.step-index { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--accent); background: var(--accent-soft); font-weight: 800; }
+.kaggle-url-row { display: flex; gap: 10px; }
+.kaggle-url-row input { flex: 1; min-width: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--bg); font-size: 15px; }
+.kaggle-url-row input:focus, .kaggle-auth-grid input:focus { outline: 2px solid color-mix(in srgb,var(--accent) 30%,transparent); border-color: var(--accent); }
+.resource-detected { display: flex; align-items: center; gap: 10px; padding: 13px; border-radius: 8px; background: color-mix(in srgb,var(--green) 8%,var(--surface)); color: var(--green); animation: workspace-enter 200ms ease both; }
+.resource-detected > div { flex: 1; display: grid; gap: 3px; }.resource-detected small { color: var(--muted); }
+.kaggle-auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.kaggle-security-note { display: flex; gap: 10px; align-items: flex-start; padding: 13px; border-radius: 8px; color: var(--muted); background: var(--surface2); font-size: 13px; line-height: 1.6; }
+.kaggle-security-note svg { flex: 0 0 auto; color: var(--accent); }
+.kaggle-sync-button { justify-self: start; }.kaggle-error { margin: 0; color: var(--danger); font-size: 14px; }
+.kaggle-result { display: grid; gap: 12px; animation: workspace-enter 240ms ease both; }
+.kaggle-result-title { display: flex; gap: 10px; align-items: center; color: var(--green); }.kaggle-result-title div { display: grid; gap: 3px; }.kaggle-result-title small { color: var(--muted); }
+.kaggle-result h3 { margin: 4px 0 0; font: 700 22px var(--heading-font); }.kaggle-result > p { margin: 0; color: var(--muted); font-size: 14px; }
+.kaggle-meta-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }.kaggle-meta-grid > div { display: grid; gap: 5px; padding: 12px; background: var(--surface2); border-radius: 8px; min-width: 0; }.kaggle-meta-grid small { color: var(--muted); font-size: 11px; }.kaggle-meta-grid b { overflow-wrap: anywhere; font-size: 14px; }
+.kaggle-files-head { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }.kaggle-files-head span { margin-left: auto; padding: 2px 8px; background: var(--surface2); border-radius: 20px; font-size: 12px; }
+.kaggle-files { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }.kaggle-files > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px; border: 1px solid var(--border); border-radius: 7px; }.kaggle-files > div span { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; font-size: 13px; }.kaggle-files > div small { flex: 0 0 auto; color: var(--muted); font-size: 11px; }
+.kaggle-result-footnote { padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px !important; }
+.kaggle-howto { padding: 20px 22px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); }.kaggle-howto > div { display: flex; gap: 9px; align-items: center; color: var(--text); }.kaggle-howto ol { padding-left: 20px; font-size: 13px; line-height: 1.9; }.kaggle-howto code { color: var(--accent); }.kaggle-howto p { margin-bottom: 0; font-size: 12px; line-height: 1.6; }
+@media (max-width: 760px) { .kaggle-intro { grid-template-columns: 1fr; gap: 10px; }.kaggle-intro-art { min-height: 140px; }.kaggle-auth-grid { grid-template-columns: 1fr; }.kaggle-meta-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.kaggle-files { grid-template-columns: 1fr; }.kaggle-url-row { flex-direction: column; }.kaggle-url-row button { align-self: flex-start; }.kaggle-section-head { align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .content > *, .kaggle-mark, .art-dot { animation: none !important; } }
