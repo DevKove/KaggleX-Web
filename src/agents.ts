@@ -99,6 +99,28 @@ export async function requestAgent(request: AgentRequest): Promise<string> {
     return text;
   }
 
+  if (request.provider === "openai") {
+    response = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model,
+        instructions: system,
+        input: history.map(message => ({ role: message.role, content: message.content })),
+        max_output_tokens: 8192
+      }),
+      signal
+    });
+    if (!response.ok) throw new Error(await readError(response));
+    const data = await response.json() as {
+      output_text?: string;
+      output?: Array<{ content?: Array<{ type?: string; text?: string }> }>;
+    };
+    const text = data.output_text || data.output?.flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text || "").join("\\n");
+    if (!text.trim()) throw new Error("OpenAI retornou uma resposta vazia.");
+    return text.trim();
+  }
+
   if (request.provider === "claude") {
     response = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
