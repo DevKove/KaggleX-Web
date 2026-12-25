@@ -9,7 +9,7 @@ Aplicação local-first em português para acompanhar competições Kaggle, insp
 - Projetos independentes com URL, descrição, coluna alvo e métrica.
 - Integração Kaggle: identifica URLs de competições, datasets, notebooks e benchmarks; consulta autenticada de arquivos de competições/datasets via proxy PHP.
 - Persistência local com IndexedDB/Dexie; datasets não são enviados ao servidor.
-- Importação CSV/TXT com detecção de separador (vírgula, ponto e vírgula, TAB e pipe), suporte a BOM e inspeção de tipos, ausentes e cardinalidade.
+- Importação CSV/TXT/JSON; CSV/TXT têm detecção de separador (vírgula, ponto e vírgula, TAB e pipe), suporte a BOM e inspeção de tipos, ausentes e cardinalidade. JSON tem leitura estrutural básica.
 - Auditoria inicial de qualidade: linhas duplicadas, colunas vazias/constantes, cabeçalhos duplicados e linhas estruturalmente irregulares.
 - Geração de notebook Kaggle com baseline reproduzível (pré-processamento, imputação, one-hot encoding, Random Forest, holdout e geração de `submission.csv`).
 - Agentes de IA especialistas (arquitetura, dados, ML, revisão e tutoria), com suporte a OpenAI, Gemini, Claude, DeepSeek e endpoints compatíveis.
@@ -25,11 +25,11 @@ Aplicação local-first em português para acompanhar competições Kaggle, insp
 ## Limitações atuais — não confundir com recursos concluídos
 
 - DuckDB-Wasm e Monaco Editor ainda não estão integrados.
-- Leitura de Parquet, ZIP, JSON e imagens ainda não está habilitada na interface.
+- Leitura de Parquet, ZIP e imagens ainda não está habilitada. JSON é importado para leitura estrutural básica, sem auditoria tabular completa.
 - A validação de submissão verifica estrutura e cabeçalhos; não calcula a métrica oficial nem garante aceitação do Kaggle.
 - O app não treina automaticamente modelos tabulares nem faz tuning/ensemble. O Python pode ser executado no navegador; cargas grandes devem ir para notebooks Kaggle.
 - Experimentos são registrados pelo usuário; scores manuais não são apresentados como resultados executados pelo app.
-- Os agentes de IA usam chaves BYOK em memória e chamadas diretas ao provedor; isso é um modo experimental, não uma arquitetura segura para produção/uso compartilhado. Para produção, use proxy backend autenticado.
+- O cofre de conexões armazena múltiplas chaves BYOK criptografadas localmente com PBKDF2 + AES-GCM; as chamadas aos provedores são diretas do navegador e continuam sendo um modo experimental, não uma arquitetura segura para produção/uso compartilhado. Para produção, use proxy backend autenticado.
 - A API PHP está apenas preparada com endpoint de saúde e SQL de metadados. Login, sincronização, CSRF e autorização ainda não foram implementados. A aplicação funciona sem backend.
 - Tutorial interativo, glossário, tradução adicional e suporte para visão/texto/séries temporais ainda não foram implementados.
 - A integração Kaggle identifica quatro tipos de URL e consulta metadados/listas de arquivos de competições e datasets via endpoint PHP autenticado com token KGAT. Notebooks e benchmarks são identificados, mas ainda não possuem consulta autenticada neste endpoint. O download/importação automática de arquivos e submissões ainda não estão habilitados.
