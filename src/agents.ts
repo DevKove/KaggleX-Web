@@ -71,7 +71,7 @@ function projectContext(request: AgentRequest): string {
   const files = datasets.slice(0, 10).map(dataset => {
     const schema = dataset.columns.slice(0, 100).map(column => JSON.stringify(column)).join(", ") + (dataset.columns.length > 100 ? ", …" : "");
     const sample = includeSample
-      ? "\\nTrecho explicitamente autorizado (máximo 4 KB por arquivo; JSON pode estar truncado):\\n" + (dataset.name.toLowerCase().endsWith(".json") ? dataset.content.slice(0, 4096) : dataset.content.split(/\\r?\\n/).slice(0, 11).join("\\n").slice(0, 4096))
+      ? "\nTrecho explicitamente autorizado (máximo 4 KB por arquivo; JSON pode estar truncado):\n" + (dataset.name.toLowerCase().endsWith(".json") ? dataset.content.slice(0, 4096) : dataset.content.split(/\r?\n/).slice(0, 11).join("\n").slice(0, 4096))
       : "";
     return `- ${dataset.name} [${dataset.kind}]: ${dataset.rows} linhas; colunas: ${schema || "não identificadas"}${sample}`;
   }).join("\n");
