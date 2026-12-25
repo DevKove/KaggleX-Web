@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, BookOpen, CheckCircle2, Database, Download, ExternalLink, KeyRound, LoaderCircle, RefreshCw, ShieldCheck, Trophy } from "lucide-react";
+import { ArrowUpRight, BookOpen, CheckCircle2, Database, ExternalLink, KeyRound, LoaderCircle, RefreshCw, ShieldCheck, Trophy } from "lucide-react";
 import { resolveKaggleUrl, type KaggleResource } from "./kaggle";
 
 type ApiResult = { ok: boolean; resource: KaggleResource; title?: string; description?: string; metric?: string; deadline?: string; reward?: string; category?: string; files?: Array<{ name: string; size?: number; creationDate?: string }>; message?: string };
