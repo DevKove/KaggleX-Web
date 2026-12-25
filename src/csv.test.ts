@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditCSV, inspectCSV, parseCSV, validateCSV } from "./csv";
+import { auditCSV, inspectCSV, inspectImportedContent, parseCSV, validateCSV } from "./csv";
 
 describe("CSV", () => {
   it("lê cabeçalho, CRLF e campos entre aspas", () => {
@@ -34,5 +34,18 @@ describe("CSV", () => {
     expect(validateCSV("id,target\n1,0\n2,1", "id,target\n1,0\n2,0").valid).toBe(true);
     expect(validateCSV("id,target\n1,0", "id,target\n1,0\n2,0").valid).toBe(false);
     expect(validateCSV("id,target\n1,", "id,target\n1,0").errors).toContain("Há valores vazios na submissão.");
+  });
+});
+describe("Importação de arquivos", () => {
+  it("extrai campos e quantidade de registros de JSON em array", () => {
+    expect(inspectImportedContent('[{"id":1,"name":"Ana"},{"id":2,"city":"SP"}]', "train.json"))
+      .toEqual({ headers: ["id", "name", "city"], rows: 2 });
+  });
+  it("aceita JSON com propriedade data", () => {
+    expect(inspectImportedContent('{"data":[{"x":1}]}', "dados.json"))
+      .toEqual({ headers: ["x"], rows: 1 });
+  });
+  it("rejeita JSON inválido", () => {
+    expect(() => inspectImportedContent("{", "dados.json")).toThrow("não contém JSON válido");
   });
 });
