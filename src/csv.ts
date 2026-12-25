@@ -69,3 +69,22 @@ export function validateCSV(output: string, sample: string) {
   if (actual.rows.some(row => row.some(value => value.trim() === ""))) errors.push("Há valores vazios na submissão.");
   return { valid: errors.length === 0, errors, rows: actual.rows.length };
 }
+
+export function inspectImportedContent(content: string, filename: string): { headers: string[]; rows: number } {
+  if (/\\.json$/i.test(filename)) {
+    let value: unknown;
+    try { value = JSON.parse(content); }
+    catch { throw new Error(`O arquivo ${filename} não contém JSON válido.`); }
+    const root = value && typeof value === "object" ? value as Record<string, unknown> : null;
+    const records = Array.isArray(value) ? value
+      : Array.isArray(root?.data) ? root.data
+      : Array.isArray(root?.records) ? root.records
+      : [value];
+    const headers = [...new Set(records.flatMap(record =>
+      record && typeof record === "object" && !Array.isArray(record) ? Object.keys(record) : []
+    ))];
+    return { headers: headers.length ? headers : ["value"], rows: records.length };
+  }
+  const parsed = parseCSV(content);
+  return { headers: parsed.headers, rows: parsed.rows.length };
+}
