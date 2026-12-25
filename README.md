@@ -54,7 +54,7 @@ O build executa verificação TypeScript, Vite e validação dos limites de tama
 4. O front-end local-first não exige banco ou PHP.
 5. Para a futura API, importe `database/schema.sql`, configure credenciais fora da raiz pública e publique apenas os endpoints necessários. Nunca publique `config.php`.
 
-Consulte [docs/DEPLOY-INFINITYFREE.md](docs/DEPLOY-INFINITYFREE.md) e [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Consulte [docs/DEPLOY-INFINITYFREE.md](docs/DEPLOY-INFINITYFREE.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e a [análise da plataforma Kaggle](docs/KAGGLE-ANALYSIS.md).
 
 ## Privacidade e competição
 
