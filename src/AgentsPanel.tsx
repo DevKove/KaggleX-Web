@@ -10,10 +10,10 @@ interface Props {
 }
 
 const providerOptions: Array<{ id: AIProvider; label: string; model: string; keyUrl: string }> = [
-  { id: "openai", label: "OpenAI / ChatGPT API", model: "gpt-4.1-mini", keyUrl: "https://platform.openai.com/api-keys" },
-  { id: "gemini", label: "Google Gemini", model: "gemini-2.5-flash", keyUrl: "https://aistudio.google.com/app/apikey" },
-  { id: "claude", label: "Anthropic Claude", model: "claude-sonnet-4-5", keyUrl: "https://console.anthropic.com/settings/keys" },
-  { id: "deepseek", label: "DeepSeek", model: "deepseek-chat", keyUrl: "https://platform.deepseek.com/api_keys" },
+  { id: "openai", label: "OpenAI / ChatGPT API", model: "gpt-6.2-sol", keyUrl: "https://platform.openai.com/api-keys" },
+  { id: "gemini", label: "Google Gemini", model: "gemini-3.8-flash", keyUrl: "https://aistudio.google.com/app/apikey" },
+  { id: "claude", label: "Anthropic Claude", model: "claude-sonnet-5-6", keyUrl: "https://console.anthropic.com/settings/keys" },
+  { id: "deepseek", label: "DeepSeek", model: "deepseek-flash", keyUrl: "https://platform.deepseek.com/api_keys" },
   { id: "custom", label: "Outro provedor compatível", model: "", keyUrl: "" }
 ];
 const roles: Array<{ id: AgentRole; label: string; description: string }> = [
