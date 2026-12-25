@@ -147,7 +147,7 @@ export default function AgentsPanel({ project, datasets, onInsertCode }: Props) 
     <div className="panel agent-config">
       <div className="agent-section-title"><Bot size={17}/><b>Escolha seu agente especialista</b></div>
       <div className="agent-role-grid">{roles.map(item => <button type="button" key={item.id} className={role === item.id ? "agent-role selected" : "agent-role"} onClick={() => setRole(item.id)}><b>{item.label}</b><small>{item.description}</small></button>)}</div>
-      <label className="agent-sample"><input type="checkbox" checked={includeSample} onChange={event => setIncludeSample(event.target.checked)}/><span><b>Incluir amostra dos dados no contexto</b><small>Envia até 10 linhas e 4 KB de cada CSV importado ao provedor. Desmarcado, envia somente nomes, dimensões e colunas.</small></span></label>
+      <label className="agent-sample"><input type="checkbox" checked={includeSample} onChange={event => setIncludeSample(event.target.checked)}/><span><b>Incluir amostra dos dados no contexto</b><small>Envia um trecho de até 4 KB por arquivo (até 10 linhas para CSV/TXT) ao provedor. JSON pode ser enviado parcialmente. Desmarcado, envia somente nomes, dimensões e colunas.</small></span></label>
     </div>
 
     <div className="panel agent-chat">
