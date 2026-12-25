@@ -61,7 +61,8 @@ export function buildAgentSystemPrompt(request: AgentRequest): string {
 
 async function readError(response: Response): Promise<string> {
   const body = await response.json().catch(() => null) as { error?: { message?: string } | string; message?: string } | null;
-  const detail = typeof body?.error === "string" ? body.error : body?.error?.message || body?.message;
+  const error = body?.error;
+  const detail = typeof error === "string" ? error : error && typeof error === "object" ? error.message : body?.message;
   return detail || `HTTP ${response.status} ${response.statusText}`;
 }
 
@@ -145,6 +146,11 @@ export async function requestAgent(request: AgentRequest): Promise<string> {
 }
 
 export function extractCode(response: string): string {
-  const blocks = [...response.matchAll(/```(?:python|py|typescript|ts|javascript|js)?\s*\n([\s\S]*?)```/gi)];
-  return blocks.map(match => match[1].trim()).filter(Boolean).join("\n\n");
+  const blocks = [...response.matchAll(/```[a-zA-Z0-9_-]*\\s*\\n([\\s\\S]*?)```/g)];
+  return blocks.map(match => match[1].trim()).filter(Boolean).join("\\n\\n");
+}
+
+export function extractPythonCode(response: string): string {
+  const blocks = [...response.matchAll(/```(?:python|py)?\\s*\\n([\\s\\S]*?)```/gi)];
+  return blocks.map(match => match[1].trim()).filter(Boolean).join("\\n\\n");
 }
